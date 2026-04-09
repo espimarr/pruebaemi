@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diego Espíndola · Personal Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --lime: #c8ff00;
+    --lime2: #a8d900;
+    --white: #f5f5f0;
+    --gray: #888;
+    --card: #161616;
+    --border: rgba(200,255,0,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(200,255,0,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--lime);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lime); }
+  .nav-cta {
+    background: var(--lime); color: #000;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .nav-cta:hover { background: var(--lime2); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5vw 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -100px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,255,0,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(200,255,0,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,255,0,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(200,255,0,0.08);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-size: 0.78rem;
+    color: var(--lime);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--lime);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; } 50% { opacity:0.3; }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title em {
+    color: var(--lime);
+    font-style: normal;
+    display: block;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #aaa;
+    max-width: 480px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--lime); color: #000;
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: transform 0.2s, background 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); background: var(--lime2); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--lime);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+
+  /* Hero image side */
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+  }
+  .hero-photo-wrap {
+    width: 340px; height: 420px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .hero-photo-bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a2a00 0%, #0a1a00 40%, #000 100%);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    border: 1px solid rgba(200,255,0,0.2);
+  }
+  .hero-initials {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 9rem;
+    color: rgba(200,255,0,0.15);
+    letter-spacing: 8px;
+    user-select: none;
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: -18px; right: -18px;
+    background: var(--lime);
+    color: #000;
+    border-radius: 50%;
+    width: 110px; height: 110px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 32px rgba(200,255,0,0.35);
+    animation: spin 20s linear infinite;
+    text-align: center;
+    line-height: 1.2;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-badge-inner { animation: spin 20s linear infinite reverse; text-align: center; }
+
+  .hero-floating-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.8rem;
+    backdrop-filter: blur(10px);
+    animation: float 3s ease-in-out infinite;
+  }
+  .hero-floating-card.left {
+    left: -60px; top: 30%;
+    animation-delay: 0.5s;
+  }
+  .hero-floating-card.top {
+    top: -20px; right: -30px;
+    animation-delay: 1s;
+  }
+  .fc-icon { font-size: 1.4rem; margin-bottom: 0.2rem; }
+  .fc-label { color: var(--gray); font-size: 0.7rem; }
+  .fc-value { font-weight: 600; color: var(--white); }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(30px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 5vw; }
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--lime);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+  .section-sub {
+    color: var(--gray);
+    margin-top: 1rem;
+    max-width: 560px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--bg2); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .service-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--lime);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px; height: 52px;
+    background: rgba(200,255,0,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.7rem;
+  }
+  .service-desc { color: var(--gray); font-size: 0.88rem; line-height: 1.7; }
+
+  /* ── WHY ME ── */
+  .why { background: var(--bg); }
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .why-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .why-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem;
+    background: var(--card);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.2s;
+  }
+  .why-item:hover { border-color: var(--border); }
+  .why-check {
+    width: 28px; height: 28px; flex-shrink: 0;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #000; font-size: 0.85rem; font-weight: 700;
+    margin-top: 0.1rem;
+  }
+  .why-text strong { display: block; font-family: 'Syne', sans-serif; font-weight: 600; margin-bottom: 0.2rem; font-size: 0.95rem; }
+  .why-text span { color: var(--gray); font-size: 0.85rem; line-height: 1.6; }
+
+  .why-visual {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-big-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    color: rgba(200,255,0,0.05);
+    letter-spacing: 5px;
+    text-align: center;
+    line-height: 1;
+    user-select: none;
+  }
+  .why-center-card {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    width: 260px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+  .why-center-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--lime);
+    line-height: 1;
+  }
+  .why-center-label { color: var(--gray); font-size: 0.85rem; margin-top: 0.3rem; }
+
+  /* ── PLANS ── */
+  .plans { background: var(--bg2); }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+  .plan-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: transform 0.3s;
+    position: relative;
+  }
+  .plan-card.featured {
+    background: #111e00;
+    border-color: var(--lime);
+    transform: scale(1.03);
+  }
+  .plan-card.featured:hover { transform: scale(1.05); }
+  .plan-card:not(.featured):hover { transform: translateY(-4px); }
+  .plan-badge {
+    display: inline-block;
+    background: var(--lime); color: #000;
+    padding: 0.25rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  .plan-desc { color: var(--gray); font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.8rem; }
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--lime);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .plan-price span { font-size: 1.2rem; vertical-align: top; padding-top: 0.6rem; display: inline-block; }
+  .plan-period { color: var(--gray); font-size: 0.8rem; margin-bottom: 2rem; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2.5rem; }
+  .plan-features li {
+    font-size: 0.88rem; color: #ccc;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .plan-features li::before {
+    content: '✓';
+    color: var(--lime); font-weight: 700; font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .plan-btn {
+    display: block; text-align: center;
+    padding: 0.9rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .plan-btn-primary { background: var(--lime); color: #000; }
+  .plan-btn-primary:hover { background: var(--lime2); transform: translateY(-1px); }
+  .plan-btn-ghost { border: 1px solid rgba(255,255,255,0.2); color: var(--white); }
+  .plan-btn-ghost:hover { border-color: var(--lime); color: var(--lime); }
+
+  /* ── ABOUT ── */
+  .about { background: var(--bg); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-timeline { margin-top: 2rem; display: flex; flex-direction: column; gap: 0; position: relative; }
+  .about-timeline::before {
+    content: '';
+    position: absolute; left: 16px; top: 12px; bottom: 12px; width: 1px;
+    background: linear-gradient(to bottom, var(--lime), transparent);
+  }
+  .tl-item { display: flex; gap: 1.5rem; padding: 0.8rem 0; position: relative; }
+  .tl-dot {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--lime); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #000; font-size: 0.7rem; font-weight: 700;
+    position: relative; z-index: 1;
+  }
+  .tl-content { padding-top: 0.4rem; }
+  .tl-year { font-size: 0.72rem; color: var(--lime); letter-spacing: 1px; text-transform: uppercase; }
+  .tl-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin: 0.2rem 0; }
+  .tl-sub { color: var(--gray); font-size: 0.82rem; }
+  .about-text { font-size: 1rem; line-height: 1.8; color: #bbb; margin-top: 1.5rem; }
+  .about-skills { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .skill-pill {
+    background: rgba(200,255,0,0.1);
+    border: 1px solid var(--border);
+    color: var(--lime);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--bg);
+    text-align: center;
+    padding: 5rem 5vw 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(200,255,0,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .contact-title em { color: var(--lime); font-style: normal; display: block; }
+  .contact-sub { color: var(--gray); font-size: 0.95rem; line-height: 1.7; max-width: 500px; margin: 0 auto 2.5rem; }
+  .contact-options {
+    display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;
+  }
+  .contact-btn {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 1rem 2rem; border-radius: 8px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .whatsapp-btn {
+    background: #25D366; color: #fff;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.3);
+  }
+  .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(37,211,102,0.4); }
+  .email-btn {
+    border: 1px solid rgba(255,255,255,0.15); color: var(--white);
+  }
+  .email-btn:hover { border-color: var(--lime); color: var(--lime); }
+  .contact-info {
+    margin-top: 3rem;
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .ci-item { display: flex; align-items: center; gap: 0.6rem; color: var(--gray); font-size: 0.85rem; }
+  .ci-icon { font-size: 1.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050505;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    color: var(--gray);
+    font-size: 0.8rem;
+  }
+  footer strong { color: var(--lime); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; text-align: center; }
+    .hero-visual { order: -1; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .hero-sub { margin: 1.5rem auto 0; }
+    .hero-floating-card { display: none; }
+    .hero-photo-wrap { width: 240px; height: 300px; }
+    .why-inner, .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .why-visual { display: none; }
+    .nav-links { display: none; }
+    .plan-card.featured { transform: none; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--lime);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 0.8rem 0;
+  }
+  .marquee-inner {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+    gap: 0;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: #000;
+    padding: 0 2rem;
+  }
+  .marquee-dot { color: rgba(0,0,0,0.3); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DIEGO<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#planes">Planes</a></li>
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="https://wa.me/542804568314?text=Hola%20Diego%2C%20me%20interesa%20entrenar%20con%20vos!" class="nav-cta" target="_blank">¡Empezar Ahora!</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">📍 Puerto Madryn · Disponible full/part time</div>
+    <h1 class="hero-title">
+      TU MEJOR<br>
+      <em>VERSIÓN</em><br>
+      EMPIEZA HOY
+    </h1>
+    <p class="hero-sub">
+      Entrenamiento personalizado, grupal y divertido. Rutinas a medida, acompañamiento real y resultados que se notan. Con Diego Espíndola, entrenar tiene sentido.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/542804568314?text=Hola%20Diego%2C%20me%20interesa%20entrenar%20con%20vos!" class="btn-primary" target="_blank">
+        💬 Escribime por WhatsApp
+      </a>
+      <a href="#planes" class="btn-ghost">Ver Planes</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Personalizado</div>
+      </div>
+      <div>
+        <div class="stat-num">19</div>
+        <div class="stat-label">Años de energía</div>
+      </div>
+      <div>
+        <div class="stat-num">+2</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-floating-card left">
+      <div class="fc-icon">💪</div>
+      <div class="fc-label">Especialidad</div>
+      <div class="fc-value">Musculación</div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-bg">
+        <div class="hero-initials">DE</div>
+      </div>
+      <div class="hero-badge">
+        <div class="hero-badge-inner">
+          PERSONAL<br>TRAINER<br>★ ★ ★
+        </div>
+      </div>
+    </div>
+    <div class="hero-floating-card top">
+      <div class="fc-icon">🏆</div>
+      <div class="fc-label">Certificado</div>
+      <div class="fc-value">Escuela Gualda</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">ENTRENAMIENTO PERSONAL</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">RUTINAS A MEDIDA</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">GRUPOS DIVERTIDOS</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">NUTRICIÓN BÁSICA</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">FÚTBOL INFANTIL</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">RESULTADOS REALES</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">ENTRENAMIENTO PERSONAL</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">RUTINAS A MEDIDA</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">GRUPOS DIVERTIDOS</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">NUTRICIÓN BÁSICA</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">FÚTBOL INFANTIL</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">RESULTADOS REALES</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="servicios">
+  <div class="reveal">
+    <div class="section-label">Lo que ofrezco</div>
+    <h2 class="section-title">SERVICIOS PARA<br>CADA OBJETIVO</h2>
+    <p class="section-sub">Sin importar tu punto de partida, tengo el servicio ideal para vos. Desde musculación hasta deporte infantil, todo con acompañamiento cercano.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🏋️</div>
+      <div class="service-title">Entrenamiento Personal 1:1</div>
+      <div class="service-desc">Sesiones individuales adaptadas a tu cuerpo, objetivos y ritmo. Técnica correcta desde el primer día. Ideal para fuerza, estética o resistencia.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">👥</div>
+      <div class="service-title">Entrenamiento Grupal</div>
+      <div class="service-desc">Entrená en grupo, divertite y pagá menos. Grupos reducidos de hasta 6 personas para mantener la calidad y el ambiente motivador.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📋</div>
+      <div class="service-title">Plan de Rutina a Distancia</div>
+      <div class="service-desc">Recibís tu rutina personalizada en video y PDF. Seguimiento semanal por WhatsApp. Perfecto si ya tenés acceso a un gimnasio.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🥗</div>
+      <div class="service-title">Asesoramiento Nutricional Básico</div>
+      <div class="service-desc">Guía de alimentación acorde a tu entrenamiento. Hábitos simples, sostenibles y que realmente funcionan. Sin dietas imposibles.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⚽</div>
+      <div class="service-title">Preparación Física Deportiva</div>
+      <div class="service-desc">Entrenamiento físico orientado al rendimiento deportivo. Experiencia como profe de fútbol infantil y deportista activo.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📈</div>
+      <div class="service-title">Seguimiento de Progreso</div>
+      <div class="service-desc">Medición de resultados, ajuste de rutinas y motivación constante. Tu evolución documentada semana a semana.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="por-que">
+  <div class="why-inner">
+    <div>
+      <div class="section-label reveal">¿Por qué yo?</div>
+      <h2 class="section-title reveal">ENTRENO CONTIGO,<br>NO SOLO PARA VOS</h2>
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Experiencia real, no solo teórica</strong>
+            <span>Años entrenando en gimnasio y compitiendo en fútbol. Sé lo que funciona porque lo viví.</span>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Trato cercano y accesible</strong>
+            <span>Sin actitudes de divo. Soy alguien que te acompaña de verdad, te escucha y adapta todo a tu realidad.</span>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Precios justos y planes flexibles</strong>
+            <span>El bienestar no debería ser un lujo. Ofertas económicas sin sacrificar calidad ni resultados.</span>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Enfocado en tu salud integral</strong>
+            <span>No solo estética. Entrenamos para que te sientas bien, duermas mejor y tengas más energía.</span>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-check">✓</div>
+          <div class="why-text">
+            <strong>Divertido y motivador</strong>
+            <span>El entrenamiento que no disfrutás no dura. Hacemos que mover el cuerpo sea algo que esperás cada día.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-big-text">WHY<br>ME</div>
+      <div class="why-center-card">
+        <div class="why-center-num">100%</div>
+        <div class="why-center-label">Compromiso con<br>cada cliente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" id="planes">
+  <div class="reveal" style="text-align:center">
+    <div class="section-label">Planes y Precios</div>
+    <h2 class="section-title">ELEGÍ TU<br>PLAN IDEAL</h2>
+    <p class="section-sub" style="margin:1rem auto 0;">Planes flexibles adaptados a tu vida y presupuesto. Todos incluyen acompañamiento y seguimiento real.</p>
+  </div>
+  <div class="plans-grid">
+    <div class="plan-card reveal">
+      <div class="plan-name">Plan Arranque</div>
+      <div class="plan-desc">Para empezar de cero con bases sólidas. Ideal si nunca entrenaste o volvés después de un tiempo.</div>
+      <div class="plan-price"><span>$</span>Consultá</div>
+      <div class="plan-period">precio personalizado</div>
+      <ul class="plan-features">
+        <li>1 sesión por semana</li>
+        <li>Evaluación física inicial</li>
+        <li>Rutina personalizada básica</li>
+        <li>Seguimiento por WhatsApp</li>
+        <li>Guía de alimentación simple</li>
+      </ul>
+      <a href="https://wa.me/542804568314?text=Hola%20Diego%2C%20me%20interesa%20el%20Plan%20Arranque!" class="plan-btn plan-btn-ghost" target="_blank">Consultar precio</a>
+    </div>
+
+    <div class="plan-card featured reveal">
+      <div class="plan-badge">⭐ Más elegido</div>
+      <div class="plan-name">Plan Transformación</div>
+      <div class="plan-desc">El más completo para quienes quieren resultados reales con acompañamiento constante.</div>
+      <div class="plan-price"><span>$</span>Consultá</div>
+      <div class="plan-period">precio personalizado · mensual</div>
+      <ul class="plan-features">
+        <li>3 sesiones por semana</li>
+        <li>Evaluación física completa</li>
+        <li>Rutina mensual ajustada</li>
+        <li>Seguimiento nutricional básico</li>
+        <li>Medición de progresos</li>
+        <li>Soporte ilimitado por WhatsApp</li>
+        <li>Ajuste de rutina cada 2 semanas</li>
+      </ul>
+      <a href="https://wa.me/542804568314?text=Hola%20Diego%2C%20me%20interesa%20el%20Plan%20Transformaci%C3%B3n!" class="plan-btn plan-btn-primary" target="_blank">¡Lo quiero!</a>
+    </div>
+
+    <div class="plan-card reveal">
+      <div class="plan-name">Plan Grupo</div>
+      <div class="plan-desc">Económico, divertido y efectivo. Entrenás en grupo reducido con la misma atención personalizada.</div>
+      <div class="plan-price"><span>$</span>Consultá</div>
+      <div class="plan-period">precio por persona · mensual</div>
+      <ul class="plan-features">
+        <li>2-3 sesiones por semana</li>
+        <li>Grupos de hasta 6 personas</li>
+        <li>Rutinas grupales dinámicas</li>
+        <li>Ambiente motivador</li>
+        <li>Seguimiento individual incluido</li>
+      </ul>
+      <a href="https://wa.me/542804568314?text=Hola%20Diego%2C%20me%20interesa%20el%20Plan%20Grupo!" class="plan-btn plan-btn-ghost" target="_blank">Consultar precio</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre-mi">
+  <div class="about-inner">
+    <div>
+      <div class="section-label reveal">Sobre mí</div>
+      <h2 class="section-title reveal">DIEGO GABRIEL<br><em style="color:var(--lime);font-style:normal;">ESPÍNDOLA</em></h2>
+      <p class="about-text reveal">
+        Tengo 19 años y entreno desde chico. El gimnasio no es solo trabajo para mí: es algo que vivo todos los días. Me formé como Personal Trainer e Instructor de Musculación en la Escuela Gualda Training, y combiné eso con mi experiencia como profe de fútbol infantil en el Club Barraca Central.
+      </p>
+      <p class="about-text reveal" style="margin-top:1rem;">
+        Lo que más me importa es que el cliente se sienta bien, progrese y disfrute el camino. Nada de rutinas imposibles ni presiones vacías. Entrenamos con cabeza, con cuerpo y con ganas.
+      </p>
+      <div class="about-skills reveal">
+        <span class="skill-pill">Musculación</span>
+        <span class="skill-pill">Técnica de ejercicios</span>
+        <span class="skill-pill">Rutinas personalizadas</span>
+        <span class="skill-pill">Nutrición deportiva básica</span>
+        <span class="skill-pill">Fútbol infantil</span>
+        <span class="skill-pill">Preparación física</span>
+        <span class="skill-pill">Motivación</span>
+        <span class="skill-pill">Trabajo en equipo</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-label reveal">Trayectoria</div>
+      <div class="about-timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot">🎓</div>
+          <div class="tl-content">
+            <div class="tl-year">2023</div>
+            <div class="tl-title">Bachiller en Ciencias Naturales</div>
+            <div class="tl-sub">Escuela N° 710</div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot">💪</div>
+          <div class="tl-content">
+            <div class="tl-year">2023 – 2024</div>
+            <div class="tl-title">Personal Trainer Independiente</div>
+            <div class="tl-sub">Diseño de rutinas · técnica · seguimiento físico</div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot">⚽</div>
+          <div class="tl-content">
+            <div class="tl-year">2024</div>
+            <div class="tl-title">Profesor de Fútbol Infantil</div>
+            <div class="tl-sub">Club Barraca Central · grupos · desarrollo físico</div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot">🏅</div>
+          <div class="tl-content">
+            <div class="tl-year">2026</div>
+            <div class="tl-title">Personal Trainer e Instructor de Musculación</div>
+            <div class="tl-sub">Escuela Gualda Training · Certificación oficial</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contacto">
+  <div class="section-label reveal">¿Listo para empezar?</div>
+  <h2 class="contact-title reveal">HABLEMOS Y<br><em>EMPEZAMOS</em></h2>
+  <p class="contact-sub reveal">
+    Sin compromiso, sin contratos raros. Escribime y en menos de 24hs te armo una propuesta personalizada para tu situación.
+  </p>
+  <div class="contact-options reveal">
+    <a href="https://wa.me/542804568314?text=Hola%20Diego%2C%20me%20interesa%20entrenar%20con%20vos!" class="contact-btn whatsapp-btn" target="_blank">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WhatsApp · 2804-568314
+    </a>
+    <a href="mailto:diegoespindola184@gmail.com" class="contact-btn email-btn">
+      ✉️ diegoespindola184@gmail.com
+    </a>
+  </div>
+  <div class="contact-info reveal">
+    <div class="ci-item"><span class="ci-icon">📍</span>Puerto Madryn, Chubut</div>
+    <div class="ci-item"><span class="ci-icon">⏰</span>Full time / Part time · adaptable</div>
+    <div class="ci-item"><span class="ci-icon">🔔</span>Respuesta en menos de 24hs</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>Diego Gabriel Espíndola</strong> · Personal Trainer & Instructor de Musculación · Puerto Madryn, Argentina</p>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
